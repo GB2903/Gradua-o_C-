@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+class Animal {
+ public:
+    string Cor_do_Pelo;
+    float Tamanho;
+    float peso;
+
+    void fazer_barulho(){
+        cout<<"O cachorro está fazendo barulo"<<endl;
+    }
+    void caminhar(){
+        cout<<"O cachorro está caminhando"<<endl;
+    }
+
+    void mostrar_dados(){
+        cout<< "O cachorro tem: "<< Tamanho << "m" << endl;
+        cout<< "O cachorro tem a cor: "<< Cor_do_Pelo << endl;
+        cout<< "O cachorro pesa:"<< peso << "kg"<< endl;
+    }
+};
+    class Cachorro: public Animal {
+        public:
+        void fazer_barulho(){
+            cout<<"AU AU, o cachorro latiu."<<endl;
+        }
+    };
+
+int main(){
+Cachorro Meucachorro;
+
+    Meucachorro.Cor_do_Pelo = "caramelo";
+    Meucachorro.Tamanho = 1.10;
+    Meucachorro.peso = 9.5;
+
+    Meucachorro.mostrar_dados();
+    Meucachorro.fazer_barulho();
+    Meucachorro.caminhar();
+
+return 0;
+}
