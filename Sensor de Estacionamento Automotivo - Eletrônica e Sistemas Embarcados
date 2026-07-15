@@ -1,0 +1,70 @@
+const int TRIGGER_PIN = 7; 
+const int ECHO_PIN = 6;    
+int distanceThreshold = 450; 
+
+unsigned long tempoAnterior = 0;
+int estadoLed = LOW;
+const int intervalo = 150; 
+
+long readUltrasonicDistance(int triggerPin, int echoPin) {
+  pinMode(triggerPin, OUTPUT);  
+  digitalWrite(triggerPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(triggerPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(triggerPin, LOW);
+  pinMode(echoPin, INPUT);
+  return pulseIn(echoPin, HIGH);
+}
+
+void setup() {
+  pinMode(2, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(4, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  long duration = readUltrasonicDistance(TRIGGER_PIN, ECHO_PIN);
+  int cm = duration * 0.034 / 2; 
+
+  Serial.print("Distancia: ");
+  Serial.println(cm);
+
+  // 1. ESTÁGIO CRÍTICO (PISCA) - Acontece em (450 - 300) = 150cm
+  if (cm <= distanceThreshold - 300) {
+    unsigned long tempoAtual = millis();
+    if (tempoAtual - tempoAnterior >= intervalo) {
+      tempoAnterior = tempoAtual;
+      estadoLed = !estadoLed;
+    }
+    digitalWrite(2, estadoLed);
+    digitalWrite(3, estadoLed);
+    digitalWrite(4, estadoLed);
+  }
+  // 2. ESTÁGIO 3 (TRÊS ACESOS)
+  else if (cm <= distanceThreshold - 151) {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, HIGH);
+    digitalWrite(4, HIGH);
+  }
+  // 3. ESTÁGIO 2 (DOIS ACESOS)
+  else if (cm <= distanceThreshold - 100) {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, HIGH);
+    digitalWrite(4, LOW);
+  }
+  // 4. ESTÁGIO 1 (UM ACESO) - Acontece em 450cm
+  else if (cm <= distanceThreshold) {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+  }
+  else {
+    digitalWrite(2, LOW);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+  }
+
+  delay(50); 
+}
