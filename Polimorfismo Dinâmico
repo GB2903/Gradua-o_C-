@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void fazer_barulho() {
+        cout << "Som genérico de animal" << endl;
+    }
+};
+
+class Cachorro : public Animal {
+public:
+    void fazer_barulho() override { // 'override' indica que estamos sobrescrevendo
+        cout << "AU AU!" << endl;
+    }
+};
+
+class Gato : public Animal {
+public:
+    void fazer_barulho() override {
+        cout << "MIAU!" << endl;
+    }
+};
+
+int main() {
+    Animal* a1 = new Cachorro();
+    Animal* a2 = new Gato();
+
+    a1->fazer_barulho(); // Vai imprimir AU AU!
+    a2->fazer_barulho(); // Vai imprimir MIAU!
+
+    delete a1;
+    delete a2;
+    return 0;
+}
