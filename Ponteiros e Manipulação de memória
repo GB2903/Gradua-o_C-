@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+
+int main(){
+    int x = 20;
+    int* p = &x;
+
+    cout<<"O valor de x é: "<<x<<endl;
+    cout<< "O endereço de memória de x é:"<< p << endl;
+
+    *p = 100;
+    cout<< "Valor atualizado de x:"<< x << endl;
+
+    return 0;  
+}
