@@ -1,0 +1,36 @@
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    // 1. Array de inteiros
+    int numeros[] = {10, 20, 30, 40, 50};
+    int tamanho = sizeof(numeros) / sizeof(numeros[0]);
+
+    // 2. Ponteiro que aponta para o primeiro elemento do array
+    // Em C++, o nome do array (numeros) é o endereço do seu primeiro elemento.
+    int* p = numeros; 
+
+    cout << "### Array Original (Acessado Indiretamente pelo Ponteiro) ###" << endl;
+
+    // 3. Itera sobre o array usando o ponteiro
+    for (int i = 0; i < tamanho; i++) {
+        // *p: Desreferencia o ponteiro para obter o valor
+        cout << "Valor na posicao " << i << ": " << *p << endl;
+        
+        // p++: Avança o ponteiro para o proximo endereco (proximo int)
+        p++; 
+    }
+
+    // 4. Resetando o ponteiro para o inicio do array (opcional)
+    p = numeros; 
+
+    // 5. Modificando um elemento usando a aritmetica de ponteiros
+    // *(p + 2): Acessa o endereco 2 posicoes apos p (que e o '30')
+    *(p + 2) = 300; 
+
+    cout << "\n### Array Apos a Modificacao ###" << endl;
+    cout << "Novo valor do terceiro elemento (numeros[2]): " << numeros[2] << endl;
+
+    return 0;
+}
