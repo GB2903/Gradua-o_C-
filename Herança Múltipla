@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+// Classe Base 1
+class Animal {
+public:
+    void comer() { cout << "Comendo..." << endl; }
+};
+
+// Classe Base 2
+class AmigoDoHomem {
+public:
+    void brincar() { cout << "Brincando com o dono!" << endl; }
+};
+
+// Herança Múltipla: Cachorro herda de Animal E de AmigoDoHomem
+class Cachorro : public Animal, public AmigoDoHomem {
+public:
+    void latir() { cout << "Au Au!" << endl; }
+};
+
+int main() {
+    Cachorro meuCachorro;
+
+    meuCachorro.comer();   // Veio de Animal
+    meuCachorro.brincar(); // Veio de AmigoDoHomem
+    meuCachorro.latir();   // É dele mesmo
+
+    return 0;
+}
