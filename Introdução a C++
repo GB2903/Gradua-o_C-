@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    float num1, num2, media;
+    cout<< "Informe o primeiro número: "<<endl;
+    cin >> num1;
+    cout<< "Informe o segundo número: "<<endl;
+    cin >> num2;
+    media = (num1+num2)/2;
+    cout<< "O resultado é: "<< media << endl;
+
+    if (media>=7) {
+        cout<<"Aprovado"<<endl;
+    } else if (5 < media <7) {
+        cout<<"Você está na final"<<endl;
+    } else {
+        cout<<"Reprovado"<<endl; 
+    } 
+        return 0;
+}
