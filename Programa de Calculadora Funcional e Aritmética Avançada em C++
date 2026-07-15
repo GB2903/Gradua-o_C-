@@ -1,0 +1,89 @@
+#include <iostream>
+using namespace std;
+
+// Funções de Operações Básicas
+float calcularSoma(float a, float b){
+    return (a + b);
+}
+
+float calcularSubtracao(float a, float b){
+    return (a - b);
+}
+
+float calcularQuociente(float a, float b){
+    if (b == 0) {
+        cout << "Erro: Divisão por zero!" << endl;
+        return 0; 
+    }
+    return (a / b);
+}
+
+float calcularProduto(float a, float b){
+    return (a * b);
+}
+
+long long calcularFatorial(int n){
+    if (n < 0) {
+        cout << "Erro: Fatorial não é definido para números negativos." << endl;
+        return -1; 
+    }
+    if (n <= 1) {
+        return 1;
+    }
+
+    long long resultado = 1;
+    for (int i = 2; i <= n; i++) {
+        resultado *= i;
+    }
+    
+    return resultado; 
+}
+
+int main() {
+    float a, b;
+    int opcao;
+
+    cout << "--- Calculadora Simples ---\n" << endl;
+    cout << "Digite o primeiro número (float): ";
+    cin >> a;
+    
+    cout << "Digite o segundo número (float): ";
+    cin >> b;
+
+    cout << "\n--- OPÇÕES ---\n";
+    cout << "1 - Soma" << endl;
+    cout << "2 - Subtração" << endl;
+    cout << "3 - Quociente (a / b)" << endl;
+    cout << "4 - Produto" << endl;
+    cout << "5 - Fatorial (Será pedido um novo número inteiro)" << endl;
+    cout << "Escolha a operação (1-5): ";
+    cin >> opcao;
+
+    switch (opcao){
+        case 1:
+            cout << "\nA soma é: " << calcularSoma(a, b) << endl;
+            break;
+        case 2:
+            cout << "\nA subtração é: " << calcularSubtracao(a, b) << endl;
+            break; 
+        case 3:
+            cout << "\nO quociente é: " << calcularQuociente(a, b) << endl;
+            break; 
+        case 4:
+            cout << "\nO produto é: " << calcularProduto(a, b) << endl;
+            break; 
+        case 5: { 
+            int n_fatorial;
+            cout << "Digite o número inteiro (n >= 0) para o Fatorial: ";
+            cin >> n_fatorial;
+            
+            cout << "O fatorial de " << n_fatorial << " é: " << calcularFatorial(n_fatorial) << endl;
+            break; 
+        }
+        default:
+            cout << "\nOperação Inválida." << endl;
+            break;
+    }
+    
+    return 0;
+}
